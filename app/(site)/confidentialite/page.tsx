@@ -4,7 +4,7 @@ import { EMAIL } from "@/lib/site";
 
 export const metadata: Metadata = { title: "Confidentialité", robots: { index: false } };
 
-// Les passages surlignés (<mark>) sont à compléter avant la mise en ligne.
+// À compléter : durée de conservation des données.
 export default function Confidentialite() {
     return (
         <>
@@ -20,8 +20,6 @@ export default function Confidentialite() {
                     <li>contact&nbsp;: votre nom, votre email et votre message.</li>
                 </ul>
                 <p>Ces formulaires sont transmis par le service Web3Forms à notre boîte mail. Nous les utilisons pour répondre à votre demande.</p>
-                <h2>Durée de conservation</h2>
-                <p>Nous gardons ces informations pendant <mark>durée à compléter</mark>.</p>
                 <h2>Accès et suppression</h2>
                 <p>Pour consulter, corriger ou supprimer vos données, ou arrêter une alerte, écrivez à <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
             </div></div></section>
