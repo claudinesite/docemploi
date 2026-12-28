@@ -64,7 +64,7 @@ export function Filtres({ groupes, compteurs }: { groupes: Groupe[]; compteurs: 
         <div className="space-y-8" aria-busy={enCours}>
             {groupes.map((g) => (
                 <fieldset key={g.cle}>
-                    <legend className="mb-3 font-bold text-[#0A1E3F]">{g.titre}{g.options.length > VISIBLES && <span className="font-medium text-slate-500"> ({g.options.length})</span>}</legend>
+                    <legend className="mb-3 font-bold text-[#0A1E3F]">{g.titre}{g.options.length > VISIBLES && <span className="font-medium text-slate-600"> ({g.options.length})</span>}</legend>
                     <div className={g.options.length > VISIBLES ? "liste-defilante" : undefined}>
                     {g.options.map((o) => (
                         <label key={o.valeur} className="flex cursor-pointer items-center gap-3 py-1.5 text-[15px] font-medium text-slate-700 hover:text-[#124EA6]">
@@ -75,7 +75,7 @@ export function Filtres({ groupes, compteurs }: { groupes: Groupe[]; compteurs: 
                                     modifier((p) => (coche ? p.append(g.cle, o.valeur) : p.delete(g.cle, o.valeur)))
                                 }} />
                             <span className="flex-1">{o.nom}</span>
-                            {compteurs && <span className="text-sm text-slate-500">{o.nombre}</span>}
+                            {compteurs && <span className="text-sm text-slate-600">{o.nombre}</span>}
                         </label>
                     ))}
                     </div>
