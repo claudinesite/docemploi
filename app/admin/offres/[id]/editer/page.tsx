@@ -1,3 +1,4 @@
+import { exigerAdmin } from '@/lib/admin'
 import { getCategories, getJobById } from '@/app/actions/jobs'
 import { notFound } from 'next/navigation'
 import EditJobForm from './EditJobForm'
@@ -14,6 +15,7 @@ const TYPES_CONTRAT = [
 ]
 
 export default async function EditJobPage({ params }: { params: { id: string } }) {
+  await exigerAdmin()
   const { id } = await params
   const [job, categories] = await Promise.all([
     getJobById(id),

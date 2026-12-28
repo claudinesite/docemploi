@@ -1,3 +1,4 @@
+import { exigerAdmin } from '@/lib/admin'
 import { getCategories } from '@/app/actions/jobs'
 import Link from 'next/link'
 import { ArrowLeft, Stethoscope, BriefcaseBusiness } from 'lucide-react'
@@ -5,6 +6,7 @@ import NewJobForm from './NewJobForm'
 import { Button } from "@/components/ui/button"
 
 export default async function NewJobPage() {
+    await exigerAdmin()
     const categories = await getCategories()
     const villes = ['Lomé', 'Kara', 'Sokodé', 'Atakpamé', 'Kpalimé', 'Dapaong']
     const contrats = ['CDI', 'CDD', 'Stage', 'Garde']

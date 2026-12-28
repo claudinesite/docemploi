@@ -1,3 +1,4 @@
+import { exigerAdmin } from '@/lib/admin'
 import { getAdminJobs, getCategories } from '@/app/actions/jobs'
 import Link from 'next/link'
 import { Plus, LayoutDashboard, Briefcase, Tag, TrendingUp, Users, Activity, ExternalLink, ArrowRight, Pencil, ChevronRight, CalendarOff } from 'lucide-react'
@@ -9,6 +10,7 @@ import { DeleteJobButton, EditJobButton } from '@/components/admin/DashboardActi
 export const revalidate = 0
 
 export default async function AdminDashboardPage() {
+    await exigerAdmin()
     const [{ data: jobs, count }, categories] = await Promise.all([
         getAdminJobs(1, 100),
         getCategories()

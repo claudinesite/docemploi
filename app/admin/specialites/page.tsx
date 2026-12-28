@@ -1,3 +1,4 @@
+import { exigerAdmin } from '@/lib/admin'
 import { getCategories } from '@/app/actions/jobs'
 import { Card } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
@@ -8,6 +9,7 @@ import { Separator } from "@/components/ui/separator"
 export const revalidate = 0
 
 export default async function SpecialitesPage() {
+    await exigerAdmin()
     const categories = await getCategories()
 
     return (

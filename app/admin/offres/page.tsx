@@ -1,3 +1,4 @@
+import { exigerAdmin } from '@/lib/admin'
 import { getAdminJobs } from '@/app/actions/jobs'
 import Link from 'next/link'
 import { Plus, MapPin, Building2 } from 'lucide-react'
@@ -10,6 +11,7 @@ import PaginationControls from "@/components/PaginationControls"
 export const revalidate = 0
 
 export default async function AdminJobsPage({ searchParams }: { searchParams: Promise<{ page?: string }> }) {
+    await exigerAdmin()
     const sp = await searchParams
     const currentPage = Number(sp?.page) || 1
     const ITEMS_PER_PAGE = 10

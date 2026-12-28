@@ -1,6 +1,7 @@
 'use server'
 
 import { createClient } from '@/utils/supabase/server'
+import { exigerAdmin } from '@/lib/admin'
 import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 
@@ -50,7 +51,7 @@ export async function getJobs(searchParams?: {
 }
 
 export async function getAdminJobs(page: number = 1, limit: number = 10) {
-    const supabase = await createClient()
+    const supabase = await exigerAdmin()
 
     const offset = (page - 1) * limit
 
@@ -69,7 +70,7 @@ export async function getAdminJobs(page: number = 1, limit: number = 10) {
 }
 
 export async function toggleJobPublish(id: string, currentStatus: boolean) {
-    const supabase = await createClient()
+    const supabase = await exigerAdmin()
 
     const { error } = await supabase.from('jobs').update({ est_publie: !currentStatus }).eq('id', id)
 
@@ -85,7 +86,7 @@ export async function toggleJobPublish(id: string, currentStatus: boolean) {
 }
 
 export async function deleteJob(id: string) {
-    const supabase = await createClient()
+    const supabase = await exigerAdmin()
 
     const { error } = await supabase.from('jobs').delete().eq('id', id)
 
@@ -101,7 +102,7 @@ export async function deleteJob(id: string) {
 }
 
 export async function createJob(formData: FormData) {
-    const supabase = await createClient()
+    const supabase = await exigerAdmin()
 
     const titre = formData.get('titre') as string
     const nom_etablissement = formData.get('nom_etablissement') as string
@@ -136,7 +137,7 @@ export async function createJob(formData: FormData) {
 }
 
 export async function getJobById(id: string) {
-    const supabase = await createClient()
+    const supabase = await exigerAdmin()
     const { data, error } = await supabase.from('jobs').select('*').eq('id', id).single()
 
     if (error) {
@@ -148,7 +149,7 @@ export async function getJobById(id: string) {
 }
 
 export async function updateJob(id: string, formData: FormData) {
-    const supabase = await createClient()
+    const supabase = await exigerAdmin()
 
     const titre = formData.get('titre') as string
     const nom_etablissement = formData.get('nom_etablissement') as string
@@ -232,7 +233,7 @@ export async function getVilles() {
 }
 
 export async function createCategory(formData: FormData) {
-    const supabase = await createClient()
+    const supabase = await exigerAdmin()
     const nom = formData.get('nom') as string
 
     if (!nom) return { error: "Le nom est requis" }
@@ -251,7 +252,7 @@ export async function createCategory(formData: FormData) {
 }
 
 export async function updateCategory(id: string, formData: FormData) {
-    const supabase = await createClient()
+    const supabase = await exigerAdmin()
     const nom = formData.get('nom') as string
 
     if (!nom) return { error: "Le nom est requis" }
@@ -270,7 +271,7 @@ export async function updateCategory(id: string, formData: FormData) {
 }
 
 export async function deleteCategory(id: string) {
-    const supabase = await createClient()
+    const supabase = await exigerAdmin()
 
     // First check if there are any jobs using this category
     const { data: jobs, error: countError } = await supabase
