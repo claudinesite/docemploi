@@ -1,11 +1,9 @@
 import Link from 'next/link'
 import { getCategories, getJobs } from './actions/jobs'
 import CarteOffre, { type Offre } from '@/components/CarteOffre'
+import { CONTRATS, VILLES } from '@/lib/listes'
 import { BarreRecherche, Filtres, Tri, type Groupe } from '@/components/SearchFilters'
 
-// Mêmes listes que le formulaire de l’administrateur (app/admin/offres/nouvelle).
-const VILLES = ['Lomé', 'Kara', 'Sokodé', 'Atakpamé', 'Kpalimé', 'Dapaong']
-const CONTRATS = ['CDI', 'CDD', 'Stage', 'Garde']
 const PAR_PAGE = 12
 
 const normaliser = (t: string) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()

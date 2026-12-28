@@ -3,7 +3,7 @@
 import { useTransition, useState, useEffect } from "react"
 import { useRouter } from "next/navigation"
 import { 
-    Building2, MapPin, FileSignature, CalendarDays, Mail, FileText, 
+    Building2, FileSignature, CalendarDays, Mail, FileText, 
     Save, BriefcaseBusiness, CheckCircle2, AlertCircle, Sparkles, ChevronLeft
 } from 'lucide-react'
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
@@ -151,19 +151,11 @@ export default function EditJobForm({ job, categories, villes, contrats }: FormP
 
                 <div className="space-y-4">
                   <div className="space-y-2">
-                    <Label htmlFor="ville_togolaise" className="text-slate-700 font-semibold">Localisation <span className="text-red-500">*</span></Label>
-                    <div className="relative group">
-                      <MapPin className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 group-focus-within:text-[#124EA6]" />
-                      <Input 
-                        id="ville_togolaise" 
-                        name="ville_togolaise" 
-                        defaultValue={job.ville_togolaise} 
-                        placeholder="Ex: Lomé, Kara..." 
-                        required 
-                        className="h-12 pl-11 border-slate-200 rounded-xl bg-white focus-visible:ring-[#124EA6]/10" 
-                        list="villes-list"
-                      />
-                    </div>
+                    <Label htmlFor="ville_togolaise" className="text-slate-700 font-semibold">Ville <span className="text-red-500">*</span></Label>
+                    <select id="ville_togolaise" name="ville_togolaise" required defaultValue={job.ville_togolaise} className="h-12 w-full border border-slate-200 rounded-xl bg-white px-4 text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#124EA6]/10 focus:border-[#124EA6] transition-all">
+                        <option value="">Choisir la ville...</option>
+                        {villes.map((v) => <option key={v} value={v}>{v}</option>)}
+                    </select>
                   </div>
 
                   <div className="space-y-2">
@@ -195,9 +187,6 @@ export default function EditJobForm({ job, categories, villes, contrats }: FormP
                             className="h-12 border-slate-200 rounded-xl bg-white text-slate-700 focus:ring-[#124EA6]/10" 
                         />
                     </div>
-                    <datalist id="villes-list">
-                        {villes.map((v) => <option key={v} value={v} />)}
-                    </datalist>
                 </CardContent>
             </Card>
 

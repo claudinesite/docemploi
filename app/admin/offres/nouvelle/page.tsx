@@ -1,3 +1,4 @@
+import { CONTRATS, VILLES } from '@/lib/listes'
 import { exigerAdmin } from '@/lib/admin'
 import { getCategories } from '@/app/actions/jobs'
 import Link from 'next/link'
@@ -8,8 +9,6 @@ import { Button } from "@/components/ui/button"
 export default async function NewJobPage() {
     await exigerAdmin()
     const categories = await getCategories()
-    const villes = ['Lomé', 'Kara', 'Sokodé', 'Atakpamé', 'Kpalimé', 'Dapaong']
-    const contrats = ['CDI', 'CDD', 'Stage', 'Garde']
 
     return (
         <div className="animate-fade-in-up">
@@ -34,7 +33,7 @@ export default async function NewJobPage() {
             </div>
 
             <div className="max-w-full animate-fade-in-up delay-100">
-                <NewJobForm categories={categories} villes={villes} contrats={contrats} />
+                <NewJobForm categories={categories} villes={VILLES} contrats={CONTRATS} />
             </div>
         </div>
     )

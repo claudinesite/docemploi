@@ -1,3 +1,4 @@
+import { CONTRATS, VILLES } from '@/lib/listes'
 import { exigerAdmin } from '@/lib/admin'
 import { getCategories, getJobById } from '@/app/actions/jobs'
 import { notFound } from 'next/navigation'
@@ -6,13 +7,6 @@ import { ArrowLeft } from 'lucide-react'
 import Link from 'next/link'
 import { Button } from '@/components/ui/button'
 
-const VILLES_TOGO = [
-  "Lomé", "Atakpamé", "Kpalimé", "Sokodé", "Kara", "Dapaong", "Tsévié", "Aného"
-]
-
-const TYPES_CONTRAT = [
-  "CDI", "CDD", "Stage", "Freelance", "Alternance", "Remplacement", "Internat"
-]
 
 export default async function EditJobPage({ params }: { params: { id: string } }) {
   await exigerAdmin()
@@ -50,8 +44,9 @@ export default async function EditJobPage({ params }: { params: { id: string } }
         <EditJobForm 
           job={job}
           categories={categories} 
-          villes={VILLES_TOGO} 
-          contrats={TYPES_CONTRAT} 
+          // Garde aussi la valeur actuelle de l’offre si elle est ancienne
+          villes={[...new Set([...VILLES, job.ville_togolaise])]} 
+          contrats={[...new Set([...CONTRATS, job.type_contrat])]} 
         />
       </div>
     </div>
