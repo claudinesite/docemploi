@@ -21,9 +21,7 @@ export default function Navbar() {
         <header className="fixed inset-x-0 top-0 z-50 bg-[#124EA6] text-white">
             <nav aria-label="Navigation principale" className="mx-auto flex h-18 max-w-[1440px] items-center justify-between px-5 md:h-20 md:px-10">
                 <Link href="/" className="flex items-center gap-2.5" onClick={() => setOuvert(false)}>
-                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white">
-                        <Stethoscope size={22} className="text-[#124EA6]" strokeWidth={2.5} aria-hidden="true" />
-                    </span>
+                    <Stethoscope size={30} strokeWidth={2.25} aria-hidden="true" />
                     <span className="text-xl font-extrabold tracking-tight">DocEmploi</span>
                 </Link>
 
@@ -37,7 +35,7 @@ export default function Navbar() {
                 </div>
 
                 <button type="button" onClick={() => setOuvert(!ouvert)} aria-expanded={ouvert} aria-controls="menu-mobile" aria-label={ouvert ? "Fermer le menu" : "Ouvrir le menu"}
-                    className="flex h-11 w-11 items-center justify-center rounded-xl bg-white text-[#124EA6] md:hidden">
+                    className="flex h-11 w-11 items-center justify-center rounded-lg bg-white text-[#124EA6] md:hidden">
                     {ouvert ? <X size={22} /> : <Menu size={22} />}
                 </button>
             </nav>

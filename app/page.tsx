@@ -1,4 +1,3 @@
-import Image from 'next/image'
 import Link from 'next/link'
 import { getCategories, getJobs } from './actions/jobs'
 import CarteOffre, { type Offre } from '@/components/CarteOffre'
@@ -72,15 +71,10 @@ export default async function Home({ searchParams }: { searchParams: Promise<Rec
 
     return (
         <div className="min-h-screen bg-[#EEF4FC]">
-            <section className="relative overflow-clip bg-[#124EA6] pt-18 text-white md:pt-20">
-                <div className="relative mx-auto max-w-[1440px] px-5 pb-8 pt-8 md:px-10 md:pb-10 md:pt-14">
-                    <div className="absolute bottom-0 right-[4%] hidden h-[300px] w-[360px] origin-bottom-right md:block md:scale-75 lg:scale-100">
-                        <span aria-hidden="true" className="absolute left-1/2 top-2 h-[340px] w-[122px] -translate-x-1/2 rounded-[28px] bg-[#2F6FD0]" />
-                        <span aria-hidden="true" className="absolute left-0 top-[112px] h-[122px] w-full rounded-[28px] bg-[#2F6FD0]" />
-                        <Image src="/images/soignante.webp" alt="Une soignante souriante avec un stéthoscope" width={1256} height={1288} priority sizes="300px" className="absolute bottom-0 right-8 h-auto w-[292px]" />
-                    </div>
-                    <h1 className="relative max-w-[15ch] text-[2.1rem] font-extrabold leading-[1.12] tracking-tight text-balance md:max-w-none md:text-4xl md:leading-[1.15] lg:text-5xl">Votre carrière médicale<br className="hidden md:block" /> commence ici</h1>
-                    <div className="relative mt-6 md:mt-10"><BarreRecherche villes={villes} /></div>
+            <section className="bg-[#124EA6] pt-18 text-white md:pt-20">
+                <div className="mx-auto max-w-[1440px] px-5 pb-8 pt-8 md:px-10 md:pb-10 md:pt-14">
+                    <h1 className="max-w-[15ch] text-[2.1rem] font-extrabold leading-[1.12] tracking-tight text-balance md:max-w-none md:text-4xl md:leading-[1.15] lg:text-5xl">Votre carrière médicale<br className="hidden md:block" /> commence ici</h1>
+                    <div className="mt-6 md:mt-8"><BarreRecherche villes={villes} /></div>
                 </div>
             </section>
 
@@ -104,13 +98,13 @@ export default async function Home({ searchParams }: { searchParams: Promise<Rec
                             <div className="rounded-2xl bg-white p-10 text-center">
                                 <h3 className="text-xl font-bold text-[#0A1E3F]">Aucun poste pour cette recherche</h3>
                                 <p className="mb-6 mt-2 text-slate-600">Essayez une autre ville ou une autre spécialité.</p>
-                                <Link href="/" className="inline-flex h-12 items-center rounded-full bg-[#124EA6] px-7 font-bold text-white hover:bg-[#0A1E3F]">Voir toutes les offres</Link>
+                                <Link href="/" className="inline-flex h-12 items-center rounded-lg bg-[#124EA6] px-7 font-bold text-white hover:bg-[#0A1E3F]">Voir toutes les offres</Link>
                             </div>
                         )}
                         {!vide && pages > 1 && (
                             <nav aria-label="Pages d’offres" className="mt-8 flex flex-wrap justify-center gap-2">
                                 {Array.from({ length: pages }, (_, i) => i + 1).map((n) => (
-                                    <Link key={n} href={lienPage(n)} aria-label={`Page ${n}`} aria-current={n === page ? 'page' : undefined} className="flex h-11 w-11 items-center justify-center rounded-full bg-white font-bold text-[#124EA6] hover:bg-[#D6E4FA] aria-[current=page]:bg-[#124EA6] aria-[current=page]:text-white">{n}</Link>
+                                    <Link key={n} href={lienPage(n)} aria-label={`Page ${n}`} aria-current={n === page ? 'page' : undefined} className="flex h-11 w-11 items-center justify-center rounded-lg bg-white font-bold text-[#124EA6] hover:bg-[#D6E4FA] aria-[current=page]:bg-[#124EA6] aria-[current=page]:text-white">{n}</Link>
                                 ))}
                             </nav>
                         )}

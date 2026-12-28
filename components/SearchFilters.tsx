@@ -32,13 +32,13 @@ export function BarreRecherche({ villes }: { villes: string[] }) {
     }
     return (
         <form key={`${params.get("q")}|${params.get("ville")}`} onSubmit={envoyer} role="search"
-            className="grid rounded-3xl bg-white p-2 text-[#0A1E3F] shadow-xl shadow-[#0A1E3F]/20 md:grid-cols-[1.3fr_1fr_auto] md:items-center md:rounded-full">
-            <label className="flex h-14 items-center gap-3 rounded-full px-5 focus-within:ring-2 focus-within:ring-[#124EA6]">
+            className="grid rounded-xl bg-white p-2 text-[#0A1E3F] shadow-xl shadow-[#0A1E3F]/20 md:grid-cols-[1.3fr_1fr_auto] md:items-center">
+            <label className="flex h-14 items-center gap-3 rounded-lg px-5 focus-within:ring-2 focus-within:ring-[#124EA6]">
                 <Search size={21} className="shrink-0 text-[#124EA6]" aria-hidden="true" />
                 <span className="sr-only">Poste ou établissement</span>
                 <input name="q" defaultValue={params.get("q") ?? ""} placeholder="Poste ou établissement" className="w-full bg-transparent text-base font-medium outline-none placeholder:text-slate-500" />
             </label>
-            <label className="flex h-14 items-center gap-3 rounded-full px-5 focus-within:ring-2 focus-within:ring-[#124EA6]">
+            <label className="flex h-14 items-center gap-3 rounded-lg px-5 focus-within:ring-2 focus-within:ring-[#124EA6]">
                 <MapPin size={21} className="shrink-0 text-[#124EA6]" aria-hidden="true" />
                 <span className="sr-only">Ville</span>
                 <select name="ville" defaultValue={params.get("ville") ?? ""} className="w-full cursor-pointer bg-transparent text-base font-medium outline-none">
@@ -46,7 +46,7 @@ export function BarreRecherche({ villes }: { villes: string[] }) {
                     {villes.map((v) => <option key={v}>{v}</option>)}
                 </select>
             </label>
-            <button type="submit" className="mt-1 h-14 rounded-full bg-[#124EA6] px-9 text-base font-bold text-white transition-colors hover:bg-[#0A1E3F] md:mt-0">Rechercher</button>
+            <button type="submit" className="mt-1 h-14 rounded-lg bg-[#124EA6] px-9 text-base font-bold text-white transition-colors hover:bg-[#0A1E3F] md:mt-0">Rechercher</button>
         </form>
     )
 }
@@ -106,7 +106,7 @@ export function Filtres({ groupes, compteurs }: { groupes: Groupe[]; compteurs: 
 export function Tri() {
     const { params, modifier } = useRecherche()
     return (
-        <label className="flex items-center rounded-full border border-[#124EA6]/40 bg-white px-5 focus-within:ring-2 focus-within:ring-[#124EA6]">
+        <label className="flex items-center rounded-lg border border-[#124EA6]/40 bg-white px-5 focus-within:ring-2 focus-within:ring-[#124EA6]">
             <span className="sr-only">Trier les offres</span>
             <select value={params.get("tri") ?? ""} className="h-12 cursor-pointer bg-transparent font-semibold text-[#0A1E3F] outline-none"
                 onChange={(e) => { const v = e.target.value; modifier((p) => (v ? p.set("tri", v) : p.delete("tri"))) }}>
