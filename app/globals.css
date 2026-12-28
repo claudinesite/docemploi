@@ -311,3 +311,31 @@
     -webkit-mask-image: linear-gradient(to bottom, transparent, black 30%);
     mask-image: linear-gradient(to bottom, transparent, black 30%);
 }
+
+/* Filtre des spécialités : 10 lignes visibles, barre de défilement toujours affichée */
+.liste-defilante {
+    max-height: 345px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-right: 12px;
+}
+
+.liste-defilante::-webkit-scrollbar {
+    width: 8px;
+}
+
+.liste-defilante::-webkit-scrollbar-track {
+    background: #d6e4fa;
+    border-radius: 99px;
+}
+
+.liste-defilante::-webkit-scrollbar-thumb {
+    background: #124ea6;
+    border-radius: 99px;
+}
+
+@supports not selector(::-webkit-scrollbar) {
+    .liste-defilante {
+        scrollbar-color: #124ea6 #d6e4fa;
+    }
+}

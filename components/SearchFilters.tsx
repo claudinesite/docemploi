@@ -51,9 +51,12 @@ export function BarreRecherche({ villes }: { villes: string[] }) {
     )
 }
 
-export type Groupe = { cle: string; titre: string; options: { valeur: string; nom: string; nombre: number | null }[] }
+export type Groupe = { cle: string; titre: string; options: { valeur: string; nom: string; nombre: number }[] }
 
-export function Filtres({ groupes }: { groupes: Groupe[] }) {
+// Au-delà de 10 choix, la liste défile dans son propre cadre.
+const VISIBLES = 10
+
+export function Filtres({ groupes, compteurs }: { groupes: Groupe[]; compteurs: boolean }) {
     const { params, modifier, enCours } = useRecherche()
     const actifs = groupes.reduce((n, g) => n + params.getAll(g.cle).length, 0)
 
@@ -61,7 +64,8 @@ export function Filtres({ groupes }: { groupes: Groupe[] }) {
         <div className="space-y-8" aria-busy={enCours}>
             {groupes.map((g) => (
                 <fieldset key={g.cle}>
-                    <legend className="mb-3 font-bold text-[#0A1E3F]">{g.titre}</legend>
+                    <legend className="mb-3 font-bold text-[#0A1E3F]">{g.titre}{g.options.length > VISIBLES && <span className="font-medium text-slate-500"> ({g.options.length})</span>}</legend>
+                    <div className={g.options.length > VISIBLES ? "liste-defilante" : undefined}>
                     {g.options.map((o) => (
                         <label key={o.valeur} className="flex cursor-pointer items-center gap-3 py-1.5 text-[15px] font-medium text-slate-700 hover:text-[#124EA6]">
                             <input type="checkbox" className="h-[18px] w-[18px] shrink-0 cursor-pointer accent-[#124EA6]"
@@ -71,9 +75,10 @@ export function Filtres({ groupes }: { groupes: Groupe[] }) {
                                     modifier((p) => (coche ? p.append(g.cle, o.valeur) : p.delete(g.cle, o.valeur)))
                                 }} />
                             <span className="flex-1">{o.nom}</span>
-                            {o.nombre !== null && <span className="text-sm text-slate-500">{o.nombre}</span>}
+                            {compteurs && <span className="text-sm text-slate-500">{o.nombre}</span>}
                         </label>
                     ))}
+                    </div>
                 </fieldset>
             ))}
         </div>

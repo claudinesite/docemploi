@@ -13,12 +13,12 @@ const PAR_PAGE = 12
 const exemple = (id: string, titre: string, etablissement: string, ville: string, contrat: string, categorie: string, description: string): Offre =>
     ({ id, slug: '', titre, etablissement: `${etablissement} (exemple)`, ville, contrat, categorie, description, publiee: 'Date de publication', limite: null, exemple: true })
 const EXEMPLES = [
-    exemple('e1', 'Médecin généraliste', 'Clinique', 'Lomé', 'CDI', 'Médecin', 'Consultations de médecine générale et suivi des patients hospitalisés.'),
-    exemple('e2', 'Sage-femme de nuit', 'Maternité', 'Kara', 'Garde', 'Infirmier / Sage-femme', 'Suivi du travail, accouchements et soins au nouveau-né.'),
-    exemple('e3', 'Infirmier en pédiatrie', 'Centre de santé', 'Sokodé', 'CDD', 'Infirmier / Sage-femme', 'Soins infirmiers en service de pédiatrie et accueil des familles.'),
-    exemple('e4', 'Pharmacien d’officine', 'Pharmacie', 'Kpalimé', 'CDI', 'Pharmacien / Technicien de labo', 'Délivrance des ordonnances et conseil aux patients.'),
-    exemple('e5', 'Technicien de laboratoire', 'Laboratoire', 'Lomé', 'CDD', 'Pharmacien / Technicien de labo', 'Prélèvements, analyses et contrôle qualité des résultats.'),
-    exemple('e6', 'Kinésithérapeute', 'Hôpital', 'Atakpamé', 'Stage', 'Kiné / Rééducation', 'Rééducation des patients après une opération ou un accident.'),
+    exemple('e1', 'Médecin généraliste', 'Clinique', 'Lomé', 'CDI', 'Médecine', 'Consultations de médecine générale et suivi des patients hospitalisés.'),
+    exemple('e2', 'Sage-femme de nuit', 'Maternité', 'Kara', 'Garde', 'Sage-femme', 'Suivi du travail, accouchements et soins au nouveau-né.'),
+    exemple('e3', 'Infirmier en pédiatrie', 'Centre de santé', 'Sokodé', 'CDD', 'Infirmerie', 'Soins infirmiers en service de pédiatrie et accueil des familles.'),
+    exemple('e4', 'Pharmacien d’officine', 'Pharmacie', 'Kpalimé', 'CDI', 'Pharmacie', 'Délivrance des ordonnances et conseil aux patients.'),
+    exemple('e5', 'Technicien de laboratoire', 'Laboratoire', 'Lomé', 'CDD', 'Laboratoire', 'Prélèvements, analyses et contrôle qualité des résultats.'),
+    exemple('e6', 'Kinésithérapeute', 'Hôpital', 'Atakpamé', 'Stage', 'Physiatrie', 'Rééducation des patients après une opération ou un accident.'),
 ]
 
 const normaliser = (t: string) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
@@ -64,9 +64,9 @@ export default async function Home({ searchParams }: { searchParams: Promise<Rec
     const visibles = trouvees.slice((page - 1) * PAR_PAGE, page * PAR_PAGE)
     // L’administrateur peut saisir une autre ville ou un quartier : on l’ajoute à la liste.
     const villes = [...new Set([...VILLES, ...offres.map((o) => o.ville)])]
-    const compter = (test: (o: Offre) => boolean) => (vide ? null : offres.filter(test).length)
+    const compter = (test: (o: Offre) => boolean) => (vide ? EXEMPLES : offres).filter(test).length
     const groupes: Groupe[] = [
-        { cle: 'categorie', titre: 'Spécialité', options: [...categories].sort((a, b) => Number(a.nom === 'Autre') - Number(b.nom === 'Autre')).map((c) => ({ valeur: c.nom, nom: c.nom, nombre: compter((o) => o.categorie === c.nom) })) },
+        { cle: 'categorie', titre: 'Spécialité', options: categories.map((c) => ({ valeur: c.nom, nom: c.nom, nombre: compter((o) => o.categorie === c.nom) })).sort((a, b) => b.nombre - a.nombre || a.nom.localeCompare(b.nom, 'fr')) },
         { cle: 'contrat', titre: 'Type de contrat', options: CONTRATS.map((c) => ({ valeur: c, nom: c, nombre: compter((o) => o.contrat === c) })) },
     ].filter((g) => g.options.length > 0)
 
@@ -74,12 +74,12 @@ export default async function Home({ searchParams }: { searchParams: Promise<Rec
         <div className="min-h-screen bg-[#EEF4FC]">
             <section className="relative overflow-clip bg-[#124EA6] pt-18 text-white md:pt-20">
                 <div className="relative mx-auto max-w-[1440px] px-5 pb-8 pt-8 md:px-10 md:pb-10 md:pt-14">
-                    <div aria-hidden="true" className="absolute bottom-0 right-[4%] hidden h-[300px] w-[360px] md:block">
-                        <span className="absolute left-1/2 top-2 h-[340px] w-[122px] -translate-x-1/2 rounded-[28px] bg-[#2F6FD0]" />
-                        <span className="absolute left-0 top-[112px] h-[122px] w-full rounded-[28px] bg-[#2F6FD0]" />
+                    <div className="absolute bottom-0 right-[4%] hidden h-[300px] w-[360px] origin-bottom-right md:block md:scale-75 lg:scale-100">
+                        <span aria-hidden="true" className="absolute left-1/2 top-2 h-[340px] w-[122px] -translate-x-1/2 rounded-[28px] bg-[#2F6FD0]" />
+                        <span aria-hidden="true" className="absolute left-0 top-[112px] h-[122px] w-full rounded-[28px] bg-[#2F6FD0]" />
+                        <Image src="/images/soignante.webp" alt="Une soignante souriante avec un stéthoscope" width={1256} height={1288} priority sizes="300px" className="absolute bottom-0 right-8 h-auto w-[292px]" />
                     </div>
-                    <Image src="/images/soignante.webp" alt="Une soignante souriante avec un stéthoscope" width={1256} height={1288} priority sizes="300px" className="absolute bottom-0 right-[6.2%] hidden h-auto w-[292px] md:block" />
-                    <h1 className="relative max-w-[15ch] text-[2.1rem] font-extrabold leading-[1.12] tracking-tight text-balance md:max-w-none md:text-5xl md:leading-[1.15]">Votre carrière médicale<br className="hidden md:block" /> commence ici</h1>
+                    <h1 className="relative max-w-[15ch] text-[2.1rem] font-extrabold leading-[1.12] tracking-tight text-balance md:max-w-none md:text-4xl md:leading-[1.15] lg:text-5xl">Votre carrière médicale<br className="hidden md:block" /> commence ici</h1>
                     <div className="relative mt-6 md:mt-10"><BarreRecherche villes={villes} /></div>
                 </div>
             </section>
@@ -96,7 +96,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<Rec
                 </div>
 
                 <div className="grid items-start gap-6 lg:grid-cols-[230px_minmax(0,1fr)] lg:gap-10">
-                    <Filtres groupes={groupes} />
+                    <Filtres groupes={groupes} compteurs={!vide} />
                     <div>
                         {visibles.length > 0 ? (
                             <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">{visibles.map((o) => <CarteOffre key={o.id} offre={o} />)}</div>
