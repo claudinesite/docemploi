@@ -73,7 +73,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<Rec
         <div className="min-h-screen bg-[#EEF4FC]">
             <section className="bg-[#124EA6] pt-18 text-white md:pt-20">
                 <div className="mx-auto max-w-[1440px] px-5 pb-8 pt-8 md:px-10 md:pb-10 md:pt-14">
-                    <h1 className="max-w-[15ch] text-[2.1rem] font-extrabold leading-[1.12] tracking-tight text-balance md:max-w-none md:text-4xl md:leading-[1.15] lg:text-5xl">Votre carrière médicale<br className="hidden md:block" /> commence ici</h1>
+                    <h1 className="text-[34px] font-light leading-[1.1] text-balance md:text-[41.4px]">Votre <strong className="font-bold">carrière médicale</strong> commence ici</h1>
                     <div className="mt-6 md:mt-8"><BarreRecherche villes={villes} /></div>
                 </div>
             </section>
@@ -81,8 +81,8 @@ export default async function Home({ searchParams }: { searchParams: Promise<Rec
             <section id="offres" className="mx-auto max-w-[1440px] scroll-mt-20 px-5 py-9 md:px-10 md:py-12">
                 <div className="mb-7 flex flex-wrap items-center justify-between gap-4">
                     <div>
-                        <h2 className="text-3xl font-extrabold tracking-tight text-[#0A1E3F]">Dernières offres</h2>
-                        <p role="status" className="mt-1 text-slate-600">
+                        <h2 className="text-[30px] font-bold leading-[1.1] text-[#0A1E3F]">Dernières offres</h2>
+                        <p role="status" className="mt-1.5 text-lg leading-[1.43] text-slate-600">
                             {vide ? 'Aucun poste ouvert aujourd’hui. Voici des exemples d’annonces.' : `${trouvees.length} ${trouvees.length > 1 ? 'postes trouvés' : 'poste trouvé'}${ville ? ` à ${ville}` : ''}`}
                         </p>
                     </div>
@@ -96,9 +96,9 @@ export default async function Home({ searchParams }: { searchParams: Promise<Rec
                             <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">{visibles.map((o) => <CarteOffre key={o.id} offre={o} />)}</div>
                         ) : (
                             <div className="rounded-2xl bg-white p-10 text-center">
-                                <h3 className="text-xl font-bold text-[#0A1E3F]">Aucun poste pour cette recherche</h3>
-                                <p className="mb-6 mt-2 text-slate-600">Essayez une autre ville ou une autre spécialité.</p>
-                                <Link href="/" className="inline-flex h-12 items-center rounded-lg bg-[#124EA6] px-7 font-bold text-white hover:bg-[#0A1E3F]">Voir toutes les offres</Link>
+                                <h3 className="text-lg font-bold text-[#0A1E3F]">Aucun poste pour cette recherche</h3>
+                                <p className="mb-6 mt-2 text-lg text-slate-600">Essayez une autre ville ou une autre spécialité.</p>
+                                <Link href="/" className="inline-flex h-12 items-center rounded-lg bg-[#124EA6] px-7 text-[15px] font-semibold text-white hover:bg-[#0A1E3F]">Voir toutes les offres</Link>
                             </div>
                         )}
                         {!vide && pages > 1 && (

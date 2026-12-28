@@ -46,32 +46,32 @@ export default async function JobDetailsPage({ params }: Props) {
         <div className="min-h-screen bg-[#EEF4FC] pb-16">
             <section className="bg-[#124EA6] pt-18 text-white md:pt-20">
                 <div className="mx-auto max-w-[1200px] px-5 pb-10 pt-8 md:px-10 md:pb-14 md:pt-12">
-                    <Link href="/#offres" className="inline-flex items-center gap-2 py-2 font-semibold text-white/90 hover:text-white"><ArrowLeft size={18} aria-hidden="true" />Toutes les offres</Link>
-                    <h1 className="mt-4 max-w-[24ch] text-3xl font-extrabold leading-tight tracking-tight text-balance [overflow-wrap:anywhere] md:text-5xl md:leading-[1.12]">{job.titre}</h1>
+                    <Link href="/#offres" className="inline-flex items-center gap-2 py-2 text-[15px] text-white/90 hover:text-white"><ArrowLeft size={18} aria-hidden="true" />Toutes les offres</Link>
+                    <h1 className="mt-4 max-w-[24ch] text-[34px] font-bold leading-[1.1] text-balance [overflow-wrap:anywhere] md:text-[41.4px]">{job.titre}</h1>
                     <p className="mt-4 text-lg text-white/90">{job.nom_etablissement}, {job.ville_togolaise}</p>
-                    <p className="mt-1 text-white/80">Publiée le {date(job.created_at)}</p>
+                    <p className="mt-1 text-lg text-white/80">Publiée le {date(job.created_at)}</p>
                 </div>
             </section>
 
             <div className="mx-auto mt-8 grid max-w-[1200px] items-start gap-5 px-5 md:px-10 lg:grid-cols-[minmax(0,1fr)_350px]">
                 <section className="rounded-2xl bg-white p-6 md:p-10">
-                    <h2 className="mb-5 text-2xl font-extrabold tracking-tight text-[#0A1E3F]">Description du poste</h2>
-                    <div className="prose prose-slate max-w-none prose-headings:text-[#0A1E3F] prose-a:text-[#124EA6] prose-li:marker:text-[#124EA6]" dangerouslySetInnerHTML={{ __html: job.description }} />
+                    <h2 className="mb-5 text-[30px] font-bold leading-[1.1] text-[#0A1E3F]">Description du poste</h2>
+                    <div className="prose prose-slate text-lg leading-[1.43] max-w-none prose-headings:text-[#0A1E3F] prose-a:text-[#124EA6] prose-li:marker:text-[#124EA6]" dangerouslySetInnerHTML={{ __html: job.description }} />
                 </section>
                 <aside className="space-y-5 lg:sticky lg:top-26">
                     <div className="rounded-2xl bg-white p-6">
-                        <h2 className="mb-5 text-xl font-extrabold tracking-tight text-[#0A1E3F]">Détails de l’offre</h2>
+                        <h2 className="mb-5 text-lg font-bold leading-[1.1] text-[#0A1E3F]">Détails de l’offre</h2>
                         <dl className="space-y-4">
                             {details.map((d) => (
                                 <div key={d.nom} className="relative min-h-11 pl-14">
-                                    <dt className="text-sm text-slate-600"><span className="absolute left-0 top-0 flex h-11 w-11 items-center justify-center rounded-xl bg-[#E8F0FC] text-[#124EA6]"><d.icone size={20} aria-hidden="true" /></span>{d.nom}</dt>
-                                    <dd className="font-bold text-[#0A1E3F] [overflow-wrap:anywhere]">{d.valeur}</dd>
+                                    <dt className="text-[15px] leading-5 text-slate-600"><span className="absolute left-0 top-0 flex h-11 w-11 items-center justify-center rounded-xl bg-[#E8F0FC] text-[#124EA6]"><d.icone size={20} aria-hidden="true" /></span>{d.nom}</dt>
+                                    <dd className="text-lg font-bold leading-6 text-[#0A1E3F] [overflow-wrap:anywhere]">{d.valeur}</dd>
                                 </div>
                             ))}
                         </dl>
                     </div>
                     <div className="rounded-2xl bg-white p-6">
-                        <h2 className="mb-4 text-xl font-extrabold tracking-tight text-[#0A1E3F]">Partager l’offre</h2>
+                        <h2 className="mb-4 text-lg font-bold leading-[1.1] text-[#0A1E3F]">Partager l’offre</h2>
                         <ShareButtons url={url} title={job.titre} />
                     </div>
                 </aside>

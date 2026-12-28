@@ -14,7 +14,7 @@ export default function ShareButtons({ url, title }: { url: string; title: strin
         }
         setTimeout(() => setMessage("Copier le lien"), 2500)
     }
-    const lien = "flex h-12 items-center justify-center rounded-lg font-bold transition-colors"
+    const lien = "flex h-12 items-center justify-center rounded-lg text-[15px] font-semibold transition-colors"
     const contour = `${lien} border border-[#124EA6] text-[#124EA6] hover:bg-[#E8F0FC]`
     return (
         <div className="grid grid-cols-2 gap-2.5">

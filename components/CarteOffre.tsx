@@ -12,21 +12,21 @@ export default function CarteOffre({ offre: o }: { offre: Offre }) {
             <div className="flex items-start gap-3.5">
                 <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#E8F0FC] text-[#124EA6]"><Building2 size={22} aria-hidden="true" /></span>
                 <div className="min-w-0">
-                    <h3 className="text-lg font-bold leading-snug text-[#0A1E3F] [overflow-wrap:anywhere] group-hover:text-[#124EA6]">
+                    <h3 className="text-lg font-bold leading-[1.3] text-[#0A1E3F] [overflow-wrap:anywhere] group-hover:text-[#124EA6]">
                         {o.exemple ? o.titre : <Link href={`/emploi/${o.slug}`} className="outline-none after:absolute after:inset-0 after:rounded-2xl">{o.titre}</Link>}
                     </h3>
-                    <p className="text-sm font-medium text-slate-600">{o.etablissement}</p>
+                    <p className="text-lg leading-[1.4] text-slate-600">{o.etablissement}</p>
                 </div>
             </div>
-            <ul className="mt-4 flex flex-wrap gap-2 text-sm font-semibold">
+            <ul className="mt-4 flex flex-wrap gap-2 text-sm font-medium">
                 {o.exemple && <li className="rounded-lg border border-[#124EA6] px-2.5 py-1 text-[#124EA6]">Exemple</li>}
                 <li className="rounded-lg bg-[#124EA6] px-2.5 py-1 text-white">{o.contrat}</li>
                 {o.categorie && <li className="rounded-lg bg-[#E8F0FC] px-2.5 py-1 text-[#124EA6]">{o.categorie}</li>}
             </ul>
-            <p className="mb-5 mt-4 line-clamp-2 text-[15px] leading-relaxed text-slate-600">{o.description}</p>
+            <p className="mb-5 mt-4 line-clamp-2 text-lg leading-[1.43] text-slate-600">{o.description}</p>
             <div className="mt-auto flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-slate-200 pt-4">
-                <span className="flex items-center gap-1.5 font-bold text-[#0A1E3F]"><MapPin size={17} className="text-[#124EA6]" aria-hidden="true" />{o.ville}</span>
-                <span className="flex items-center gap-1.5 text-sm text-slate-600"><Clock size={15} aria-hidden="true" />{o.publiee}</span>
+                <span className="flex items-center gap-1.5 text-lg text-[#0A1E3F]"><MapPin size={17} className="text-[#124EA6]" aria-hidden="true" />{o.ville}</span>
+                <span className="flex items-center gap-1.5 text-[15px] text-slate-600"><Clock size={15} aria-hidden="true" />{o.publiee}</span>
             </div>
         </article>
     )

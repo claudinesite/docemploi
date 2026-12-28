@@ -22,13 +22,13 @@ export default function Navbar() {
             <nav aria-label="Navigation principale" className="mx-auto flex h-18 max-w-[1440px] items-center justify-between px-5 md:h-20 md:px-10">
                 <Link href="/" className="flex items-center gap-2.5" onClick={() => setOuvert(false)}>
                     <Stethoscope size={30} strokeWidth={2.25} aria-hidden="true" />
-                    <span className="text-xl font-extrabold tracking-tight">DocEmploi</span>
+                    <span className="text-2xl font-bold">DocEmploi</span>
                 </Link>
 
                 <div className="hidden items-center gap-9 md:flex">
                     {LIENS.map((l) => (
                         <Link key={l.href} href={l.href} aria-current={pathname === l.href ? "page" : undefined}
-                            className="border-b-2 border-transparent py-1 font-semibold text-white/85 transition-colors hover:text-white aria-[current=page]:border-white aria-[current=page]:text-white">
+                            className="border-b-2 border-transparent py-1 text-[15px] font-medium text-white/90 transition-colors hover:text-white aria-[current=page]:border-white aria-[current=page]:text-white">
                             {l.label}
                         </Link>
                     ))}
@@ -42,7 +42,7 @@ export default function Navbar() {
             {ouvert && (
                 <div id="menu-mobile" className="border-t border-white/20 px-5 pb-6 pt-3 md:hidden">
                     {LIENS.map((l) => (
-                        <Link key={l.href} href={l.href} onClick={() => setOuvert(false)} className="block py-3 text-lg font-bold">{l.label}</Link>
+                        <Link key={l.href} href={l.href} onClick={() => setOuvert(false)} className="block py-3 text-lg font-medium">{l.label}</Link>
                     ))}
                 </div>
             )}
