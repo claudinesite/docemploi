@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
+import localFont from "next/font/local";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Toaster } from "sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
+
+const jakarta = localFont({ src: "./fonts/plus-jakarta-sans.woff2", weight: "200 800", variable: "--font-jakarta", display: "swap" });
 
 export const metadata: Metadata = {
     title: "DocEmploi | Offres d'emploi médical",
@@ -16,7 +19,7 @@ export default function RootLayout({
     children: React.ReactNode;
 }>) {
     return (
-        <html lang="fr" className="scroll-smooth">
+        <html lang="fr" className={`scroll-smooth ${jakarta.variable}`} data-scroll-behavior="smooth">
             {/* 
                 On utilise "font-sans" par défaut de Tailwind 
                 (qui est déjà très proche de Inter sur la plupart des OS)

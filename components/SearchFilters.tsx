@@ -1,96 +1,113 @@
 "use client"
 
-import { Search, MapPin, ChevronDown, X } from "lucide-react"
-import { useSearchParams, usePathname, useRouter } from "next/navigation"
-import { useDebouncedCallback } from "use-debounce" // Si tu n'as pas cette lib, voir note plus bas*
+import { useRouter, useSearchParams } from "next/navigation"
+import { useTransition, type FormEvent } from "react"
+import { MapPin, Search, SlidersHorizontal } from "lucide-react"
 
-export default function SearchFilters({ villes }: { villes: string[] }) {
-    const searchParams = useSearchParams()
-    const pathname = usePathname()
-    const { replace } = useRouter()
-
-    // Récupération des valeurs actuelles de l'URL
-    const currentQ = searchParams.get('q')?.toString()
-    const currentVille = searchParams.get('ville')?.toString()
-
-    // Fonction pour mettre à jour l'URL
-    const updateURL = (key: string, value: string) => {
-        const params = new URLSearchParams(searchParams)
-
-        // On remet la page à 1 à chaque nouvelle recherche
-        params.set('page', '1')
-
-        if (value) {
-            params.set(key, value)
-        } else {
-            params.delete(key)
-        }
-
-        // On remplace l'URL sans recharger la page, et on garde le scroll (#offres)
-        replace(`${pathname}?${params.toString()}#offres`, { scroll: false })
+/** Toute la recherche vit dans l’adresse de la page : une liste filtrée peut donc être partagée. */
+function useRecherche() {
+    const params = useSearchParams()
+    const router = useRouter()
+    const [enCours, demarrer] = useTransition()
+    const modifier = (changer: (p: URLSearchParams) => void) => {
+        const p = new URLSearchParams(params)
+        changer(p)
+        p.delete("page")
+        demarrer(() => router.replace(p.size ? `/?${p}` : "/", { scroll: false }))
     }
+    return { params, modifier, enCours }
+}
 
-    // Debounce : On attend 300ms après la frappe avant de lancer la recherche
-    // (Pour éviter de recharger la page à chaque lettre tapée)
-    // NOTE: Si tu n'as pas 'use-debounce', installe-la : npm install use-debounce
-    // OU utilise la version sans lib ci-dessous.
-    const handleSearch = useDebouncedCallback((term: string) => {
-        updateURL('q', term)
-    }, 300)
-
-    const handleCity = (city: string) => {
-        updateURL('ville', city)
+export function BarreRecherche({ villes }: { villes: string[] }) {
+    const { params, modifier } = useRecherche()
+    const envoyer = (e: FormEvent<HTMLFormElement>) => {
+        e.preventDefault()
+        const donnees = new FormData(e.currentTarget)
+        modifier((p) => ["q", "ville"].forEach((cle) => {
+            const v = String(donnees.get(cle) ?? "").trim()
+            if (v) p.set(cle, v)
+            else p.delete(cle)
+        }))
+        document.getElementById("offres")?.scrollIntoView()
     }
+    return (
+        <form key={`${params.get("q")}|${params.get("ville")}`} onSubmit={envoyer} role="search"
+            className="grid rounded-3xl bg-white p-2 text-[#0A1E3F] shadow-xl shadow-[#0A1E3F]/20 md:grid-cols-[1.3fr_1fr_auto] md:items-center md:rounded-full">
+            <label className="flex h-14 items-center gap-3 rounded-full px-5 focus-within:ring-2 focus-within:ring-[#124EA6]">
+                <Search size={21} className="shrink-0 text-[#124EA6]" aria-hidden="true" />
+                <span className="sr-only">Poste ou établissement</span>
+                <input name="q" defaultValue={params.get("q") ?? ""} placeholder="Poste ou établissement" className="w-full bg-transparent text-base font-medium outline-none placeholder:text-slate-500" />
+            </label>
+            <label className="flex h-14 items-center gap-3 rounded-full px-5 focus-within:ring-2 focus-within:ring-[#124EA6]">
+                <MapPin size={21} className="shrink-0 text-[#124EA6]" aria-hidden="true" />
+                <span className="sr-only">Ville</span>
+                <select name="ville" defaultValue={params.get("ville") ?? ""} className="w-full cursor-pointer bg-transparent text-base font-medium outline-none">
+                    <option value="">Toutes les villes</option>
+                    {villes.map((v) => <option key={v}>{v}</option>)}
+                </select>
+            </label>
+            <button type="submit" className="mt-1 h-14 rounded-full bg-[#124EA6] px-9 text-base font-bold text-white transition-colors hover:bg-[#0A1E3F] md:mt-0">Rechercher</button>
+        </form>
+    )
+}
 
-    const hasFilters = currentQ || currentVille
+export type Groupe = { cle: string; titre: string; options: { valeur: string; nom: string; nombre: number | null }[] }
+
+export function Filtres({ groupes }: { groupes: Groupe[] }) {
+    const { params, modifier, enCours } = useRecherche()
+    const actifs = groupes.reduce((n, g) => n + params.getAll(g.cle).length, 0)
+
+    const listes = (
+        <div className="space-y-8" aria-busy={enCours}>
+            {groupes.map((g) => (
+                <fieldset key={g.cle}>
+                    <legend className="mb-3 font-bold text-[#0A1E3F]">{g.titre}</legend>
+                    {g.options.map((o) => (
+                        <label key={o.valeur} className="flex cursor-pointer items-center gap-3 py-1.5 text-[15px] font-medium text-slate-700 hover:text-[#124EA6]">
+                            <input type="checkbox" className="h-[18px] w-[18px] shrink-0 cursor-pointer accent-[#124EA6]"
+                                checked={params.getAll(g.cle).includes(o.valeur)}
+                                onChange={(e) => {
+                                    const coche = e.target.checked
+                                    modifier((p) => (coche ? p.append(g.cle, o.valeur) : p.delete(g.cle, o.valeur)))
+                                }} />
+                            <span className="flex-1">{o.nom}</span>
+                            {o.nombre !== null && <span className="text-sm text-slate-500">{o.nombre}</span>}
+                        </label>
+                    ))}
+                </fieldset>
+            ))}
+        </div>
+    )
+    const effacer = actifs > 0 && (
+        <button type="button" onClick={() => modifier((p) => groupes.forEach((g) => p.delete(g.cle)))} className="text-sm font-bold text-[#124EA6] underline underline-offset-4">Tout effacer</button>
+    )
 
     return (
-        <div className="flex flex-col sm:flex-row gap-4 w-full lg:w-auto items-center">
+        <>
+            <aside aria-label="Filtres" className="hidden lg:block">
+                <div className="mb-6 flex h-7 items-center justify-between"><h2 className="text-lg font-extrabold text-[#0A1E3F]">Filtres</h2>{effacer}</div>
+                {listes}
+            </aside>
+            <details className="rounded-2xl bg-white lg:hidden">
+                <summary className="flex cursor-pointer list-none items-center gap-3 p-4 font-bold text-[#0A1E3F] [&::-webkit-details-marker]:hidden">
+                    <SlidersHorizontal size={19} className="text-[#124EA6]" aria-hidden="true" />Filtrer les offres{actifs > 0 && ` (${actifs})`}
+                </summary>
+                <div className="border-t border-slate-200 p-5">{effacer && <div className="mb-5">{effacer}</div>}{listes}</div>
+            </details>
+        </>
+    )
+}
 
-            {/* Input Recherche */}
-            <div className="relative group w-full sm:w-72">
-                <div className="absolute left-3.5 top-1/2 -translate-y-1/2 flex items-center justify-center pointer-events-none">
-                    <Search className="w-4.5 h-4.5 text-slate-400 group-focus-within:text-[#124EA6] transition-colors duration-200" />
-                </div>
-                <input
-                    type="text"
-                    defaultValue={currentQ}
-                    onChange={(e) => handleSearch(e.target.value)}
-                    placeholder="Poste, clinique..."
-                    className="w-full h-12 pl-11 pr-4 bg-white border border-slate-200 rounded-xl text-sm font-semibold text-slate-700 placeholder:text-slate-400 placeholder:font-medium outline-none shadow-sm hover:border-slate-300 focus:border-[#124EA6] focus:ring-4 focus:ring-[#124EA6]/5 transition-all duration-200"
-                />
-            </div>
-
-            {/* Select Ville */}
-            <div className="relative group w-full sm:w-56">
-                <div className="absolute left-3.5 top-1/2 -translate-y-1/2 flex items-center justify-center pointer-events-none">
-                    <MapPin className="w-4.5 h-4.5 text-slate-400 group-focus-within:text-[#124EA6] transition-colors duration-200" />
-                </div>
-                <select
-                    defaultValue={currentVille || ""}
-                    onChange={(e) => handleCity(e.target.value)}
-                    className="w-full h-12 pl-11 pr-10 bg-white border border-slate-200 rounded-xl text-sm font-semibold text-slate-700 outline-none shadow-sm hover:border-slate-300 focus:border-[#124EA6] focus:ring-4 focus:ring-[#124EA6]/5 transition-all duration-200 appearance-none cursor-pointer"
-                >
-                    <option value="">Toute la région</option>
-                    {villes.map((ville) => (
-                        <option key={ville} value={ville}>{ville}</option>
-                    ))}
-                </select>
-                <div className="absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none text-slate-400 group-focus-within:text-[#124EA6] transition-colors duration-200">
-                    <ChevronDown size={16} />
-                </div>
-            </div>
-
-            {/* Bouton Reset (Apparaît seulement si filtre actif) */}
-            {hasFilters && (
-                <button
-                    onClick={() => replace(`${pathname}#offres`)}
-                    className="h-12 w-12 flex items-center justify-center text-slate-400 hover:text-red-500 hover:bg-red-50 rounded-xl border border-slate-200 hover:border-red-200 bg-white shadow-sm transition-all duration-200"
-                    title="Effacer les filtres"
-                >
-                    <X size={20} />
-                </button>
-            )}
-        </div>
+export function Tri() {
+    const { params, modifier } = useRecherche()
+    return (
+        <label className="flex items-center rounded-full border border-[#124EA6]/40 bg-white px-5 focus-within:ring-2 focus-within:ring-[#124EA6]">
+            <span className="sr-only">Trier les offres</span>
+            <select value={params.get("tri") ?? ""} className="h-12 cursor-pointer bg-transparent font-semibold text-[#0A1E3F] outline-none"
+                onChange={(e) => { const v = e.target.value; modifier((p) => (v ? p.set("tri", v) : p.delete("tri"))) }}>
+                <option value="">Plus récentes</option>
+                <option value="limite">Date limite proche</option>
+            </select>
+        </label>
     )
 }
