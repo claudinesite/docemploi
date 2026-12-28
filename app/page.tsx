@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { getCategories, getJobs } from './actions/jobs'
 import CarteOffre, { type Offre } from '@/components/CarteOffre'
+import { EXEMPLES } from '@/lib/exemples'
 import { BarreRecherche, Filtres, Tri, type Groupe } from '@/components/SearchFilters'
 
 // Mêmes listes que le formulaire de l’administrateur (app/admin/offres/nouvelle).
@@ -8,17 +9,7 @@ const VILLES = ['Lomé', 'Kara', 'Sokodé', 'Atakpamé', 'Kpalimé', 'Dapaong']
 const CONTRATS = ['CDI', 'CDD', 'Stage', 'Garde']
 const PAR_PAGE = 12
 
-// Montrés uniquement quand aucune offre n’est publiée.
-const exemple = (id: string, titre: string, etablissement: string, ville: string, contrat: string, categorie: string, description: string): Offre =>
-    ({ id, slug: '', titre, etablissement: `${etablissement} (exemple)`, ville, contrat, categorie, description, publiee: 'Date de publication', limite: null, exemple: true })
-const EXEMPLES = [
-    exemple('e1', 'Médecin généraliste', 'Clinique', 'Lomé', 'CDI', 'Médecine', 'Consultations de médecine générale et suivi des patients hospitalisés.'),
-    exemple('e2', 'Sage-femme de nuit', 'Maternité', 'Kara', 'Garde', 'Sage-femme', 'Suivi du travail, accouchements et soins au nouveau-né.'),
-    exemple('e3', 'Infirmier en pédiatrie', 'Centre de santé', 'Sokodé', 'CDD', 'Infirmerie', 'Soins infirmiers en service de pédiatrie et accueil des familles.'),
-    exemple('e4', 'Pharmacien d’officine', 'Pharmacie', 'Kpalimé', 'CDI', 'Pharmacie', 'Délivrance des ordonnances et conseil aux patients.'),
-    exemple('e5', 'Technicien de laboratoire', 'Laboratoire', 'Lomé', 'CDD', 'Laboratoire', 'Prélèvements, analyses et contrôle qualité des résultats.'),
-    exemple('e6', 'Kinésithérapeute', 'Hôpital', 'Atakpamé', 'Stage', 'Physiatrie', 'Rééducation des patients après une opération ou un accident.'),
-]
+const OFFRES_EXEMPLES: Offre[] = EXEMPLES.map((e) => ({ ...e, id: e.slug, publiee: 'Date de publication', limite: null, exemple: true }))
 
 const normaliser = (t: string) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
 const texteBrut = (html: string) => html.replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim()
@@ -45,7 +36,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<Rec
     const ville = liste('ville')[0]
     const dans = (cle: string, valeur: string | null) => liste(cle).length === 0 || liste(cle).includes(valeur ?? '')
     const vide = offres.length === 0
-    const trouvees = (vide ? EXEMPLES : offres).filter((o) => {
+    const trouvees = (vide ? OFFRES_EXEMPLES : offres).filter((o) => {
         const texte = normaliser(`${o.titre} ${o.etablissement} ${o.categorie} ${o.description}`)
         return mots.every((m) => texte.includes(m)) && (!ville || o.ville === ville) && dans('contrat', o.contrat) && dans('categorie', o.categorie)
     })
@@ -63,7 +54,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<Rec
     const visibles = trouvees.slice((page - 1) * PAR_PAGE, page * PAR_PAGE)
     // L’administrateur peut saisir une autre ville ou un quartier : on l’ajoute à la liste.
     const villes = [...new Set([...VILLES, ...offres.map((o) => o.ville)])]
-    const compter = (test: (o: Offre) => boolean) => (vide ? EXEMPLES : offres).filter(test).length
+    const compter = (test: (o: Offre) => boolean) => (vide ? OFFRES_EXEMPLES : offres).filter(test).length
     const groupes: Groupe[] = [
         { cle: 'categorie', titre: 'Spécialité', options: categories.map((c) => ({ valeur: c.nom, nom: c.nom, nombre: compter((o) => o.categorie === c.nom) })).sort((a, b) => b.nombre - a.nombre || a.nom.localeCompare(b.nom, 'fr')) },
         { cle: 'contrat', titre: 'Type de contrat', options: CONTRATS.map((c) => ({ valeur: c, nom: c, nombre: compter((o) => o.contrat === c) })) },
