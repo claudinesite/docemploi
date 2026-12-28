@@ -4,53 +4,17 @@ import { createClient } from '@/utils/supabase/server'
 import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 
-export async function getJobs(searchParams?: {
-    ville?: string;
-    categorie_id?: string;
-    q?: string;
-    limit?: number;
-}) {
+// Chaque action de ce fichier est appelable depuis le navigateur : on vérifie
+// donc la session ici, en plus des règles RLS de Supabase.
+async function exigerConnexion() {
     const supabase = await createClient()
-
-    let query = supabase
-        .from('jobs')
-        .select('*, categories(nom)', { count: 'exact' })
-        .eq('est_publie', true)
-        .order('created_at', { ascending: false })
-
-    // Si une limite est fournie, on applique le range
-    if (searchParams?.limit) {
-        query = query.range(0, searchParams.limit - 1)
-    }
-
-    // 2. LOGIQUE DE RECHERCHE TEXTUELLE
-    if (searchParams?.q) {
-        const term = searchParams.q
-        query = query.or(`titre.ilike.%${term}%,nom_etablissement.ilike.%${term}%`)
-    }
-
-    // Logique pour la ville
-    if (searchParams?.ville && searchParams.ville !== 'all') {
-        query = query.eq('ville_togolaise', searchParams.ville)
-    }
-
-    // Logique pour la catégorie
-    if (searchParams?.categorie_id && searchParams.categorie_id !== 'all') {
-        query = query.eq('categorie_id', searchParams.categorie_id)
-    }
-
-    const { data, error } = await query
-
-    if (error) {
-        console.error('Error fetching jobs:', error)
-        return []
-    }
-
-    return data || []
+    const { data: { user } } = await supabase.auth.getUser()
+    if (!user) redirect('/admin/login')
+    return supabase
 }
 
 export async function getAdminJobs(page: number = 1, limit: number = 10) {
-    const supabase = await createClient()
+    const supabase = await exigerConnexion()
 
     const offset = (page - 1) * limit
 
@@ -69,7 +33,7 @@ export async function getAdminJobs(page: number = 1, limit: number = 10) {
 }
 
 export async function toggleJobPublish(id: string, currentStatus: boolean) {
-    const supabase = await createClient()
+    const supabase = await exigerConnexion()
 
     const { error } = await supabase.from('jobs').update({ est_publie: !currentStatus }).eq('id', id)
 
@@ -80,12 +44,12 @@ export async function toggleJobPublish(id: string, currentStatus: boolean) {
 
     revalidatePath('/admin/dashboard')
     revalidatePath('/')
-    revalidatePath('/recherche')
+    revalidatePath('/offres')
     return { success: true }
 }
 
 export async function deleteJob(id: string) {
-    const supabase = await createClient()
+    const supabase = await exigerConnexion()
 
     const { error } = await supabase.from('jobs').delete().eq('id', id)
 
@@ -96,12 +60,12 @@ export async function deleteJob(id: string) {
 
     revalidatePath('/admin/dashboard')
     revalidatePath('/')
-    revalidatePath('/recherche')
+    revalidatePath('/offres')
     return { success: true }
 }
 
 export async function createJob(formData: FormData) {
-    const supabase = await createClient()
+    const supabase = await exigerConnexion()
 
     const titre = formData.get('titre') as string
     const nom_etablissement = formData.get('nom_etablissement') as string
@@ -148,7 +112,7 @@ export async function getJobById(id: string) {
 }
 
 export async function updateJob(id: string, formData: FormData) {
-    const supabase = await createClient()
+    const supabase = await exigerConnexion()
 
     const titre = formData.get('titre') as string
     const nom_etablissement = formData.get('nom_etablissement') as string
@@ -176,35 +140,8 @@ export async function updateJob(id: string, formData: FormData) {
     }
 
     revalidatePath('/admin/dashboard')
-    revalidatePath(`/offres/${id}`)
+    revalidatePath('/offres')
     redirect('/admin/dashboard')
-}
-
-export async function getTopCategories() {
-    const supabase = await createClient()
-
-    // Fetch categories with job counts
-    const { data, error } = await supabase
-        .from('categories')
-        .select('id, nom, jobs(id)')
-        .eq('jobs.est_publie', true)
-
-    if (error) {
-        console.error('Error fetching top categories:', error)
-        return []
-    }
-
-    // Calculate job counts and format data
-    const categoriesWithCounts = data.map(cat => ({
-        id: cat.id,
-        nom: cat.nom,
-        jobCount: (cat.jobs as any[]).length
-    }))
-
-    // Sort by count descending and take top 6
-    return categoriesWithCounts
-        .sort((a, b) => b.jobCount - a.jobCount)
-        .slice(0, 6)
 }
 
 export async function getCategories() {
@@ -217,22 +154,8 @@ export async function getCategories() {
     return data
 }
 
-export async function getVilles() {
-    const supabase = await createClient()
-    const { data, error } = await supabase.from('jobs').select('ville_togolaise').eq('est_publie', true)
-
-    if (error) {
-        console.error('Error fetching villes:', error)
-        return []
-    }
-
-    // Extract unique cities, remove nulls/undefined, and sort alphabetically
-    const uniqueVilles = Array.from(new Set(data.map(job => job.ville_togolaise))).filter(Boolean).sort()
-    return uniqueVilles
-}
-
 export async function createCategory(formData: FormData) {
-    const supabase = await createClient()
+    const supabase = await exigerConnexion()
     const nom = formData.get('nom') as string
 
     if (!nom) return { error: "Le nom est requis" }
@@ -246,12 +169,12 @@ export async function createCategory(formData: FormData) {
 
     revalidatePath('/admin/specialites')
     revalidatePath('/admin/offres/nouvelle')
-    revalidatePath('/recherche')
+    revalidatePath('/offres')
     return { success: true }
 }
 
 export async function updateCategory(id: string, formData: FormData) {
-    const supabase = await createClient()
+    const supabase = await exigerConnexion()
     const nom = formData.get('nom') as string
 
     if (!nom) return { error: "Le nom est requis" }
@@ -265,12 +188,12 @@ export async function updateCategory(id: string, formData: FormData) {
 
     revalidatePath('/admin/specialites')
     revalidatePath('/admin/offres/nouvelle')
-    revalidatePath('/recherche')
+    revalidatePath('/offres')
     return { success: true }
 }
 
 export async function deleteCategory(id: string) {
-    const supabase = await createClient()
+    const supabase = await exigerConnexion()
 
     // First check if there are any jobs using this category
     const { data: jobs, error: countError } = await supabase
@@ -292,6 +215,6 @@ export async function deleteCategory(id: string) {
 
     revalidatePath('/admin/specialites')
     revalidatePath('/admin/offres/nouvelle')
-    revalidatePath('/recherche')
+    revalidatePath('/offres')
     return { success: true }
 }
