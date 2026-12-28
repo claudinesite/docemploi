@@ -101,6 +101,15 @@ export async function deleteJob(id: string) {
     return { success: true }
 }
 
+// Next.js masque le texte des erreurs lancées en production : on renvoie donc
+// un message clair au formulaire au lieu de lancer une erreur.
+function expliquerRefus(error: { code?: string; message: string }, ville: string, contrat: string) {
+    if (error.code === '23514' && error.message.includes('ville')) return `La base n’accepte pas la ville « ${ville} ». Choisissez une ville de la liste : Lomé, Kara, Sokodé, Atakpamé, Kpalimé ou Dapaong.`
+    if (error.code === '23514' && error.message.includes('contrat')) return `La base n’accepte pas le contrat « ${contrat} ». Choisissez CDI, CDD, Stage ou Garde.`
+    if (error.code === '42501') return 'Supabase refuse l’écriture : aucune règle n’autorise votre compte à modifier la table « jobs » (code 42501).'
+    return `${error.message}${error.code ? ` (code ${error.code})` : ''}`
+}
+
 export async function createJob(formData: FormData) {
     const supabase = await exigerAdmin()
 
@@ -129,7 +138,7 @@ export async function createJob(formData: FormData) {
 
     if (error) {
         console.error('Error creating job:', error)
-        throw new Error(error.message)
+        return { error: expliquerRefus(error, ville_togolaise, type_contrat) }
     }
 
     revalidatePath('/admin/dashboard')
@@ -173,7 +182,7 @@ export async function updateJob(id: string, formData: FormData) {
 
     if (error) {
         console.error('Error updating job:', error)
-        throw new Error(error.message)
+        return { error: expliquerRefus(error, ville_togolaise, type_contrat) }
     }
 
     revalidatePath('/admin/dashboard')

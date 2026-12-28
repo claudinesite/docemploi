@@ -36,12 +36,19 @@ export default function EditJobForm({ job, categories, villes, contrats }: FormP
     }
   }, [description, job.description])
 
-  async function handleSubmit(formData: FormData) {
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+    // onSubmit plutôt que action : React viderait le formulaire en cas de refus
+    e.preventDefault()
+    const formData = new FormData(e.currentTarget)
     formData.set('description', description)
     
     startTransition(async () => {
       try {
-        await updateJob(job.id, formData)
+        const resultat = await updateJob(job.id, formData)
+        if (resultat?.error) {
+          toast.error("L’offre n’a pas été modifiée", { description: resultat.error, duration: 15000 })
+          return
+        }
         toast.success("✨ L'offre a été mise à jour avec succès !", {
           description: "Les modifications sont visibles immédiatement.",
         })
@@ -57,7 +64,7 @@ export default function EditJobForm({ job, categories, villes, contrats }: FormP
 
   return (
     <div className="space-y-6 animate-fade-in pb-10 pt-2">
-      <form action={handleSubmit}>
+      <form onSubmit={handleSubmit}>
         <div className="grid grid-cols-1 xl:grid-cols-12 gap-8 items-start">
           
           {/* === LEFT COLUMN: FORM DETAILS === */}
