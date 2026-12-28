@@ -7,7 +7,10 @@ import { Toaster } from "sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 
 // Équivalent libre de Freight Sans Pro (police de nbjobs.ca, sous licence Adobe).
-const sourceSans = localFont({ src: "./fonts/source-sans-3.woff2", weight: "200 900", variable: "--font-source-sans", display: "swap" });
+const sourceSans = localFont({ src: [
+        { path: "./fonts/source-sans-3.woff2", weight: "200 900", style: "normal" },
+        { path: "./fonts/source-sans-3-italic.woff2", weight: "200 900", style: "italic" },
+    ], variable: "--font-source-sans", display: "swap" });
 
 export const metadata: Metadata = {
     title: "DocEmploi | Offres d'emploi médical",

@@ -46,7 +46,7 @@ export function BarreRecherche({ villes }: { villes: string[] }) {
                     {villes.map((v) => <option key={v}>{v}</option>)}
                 </select>
             </label>
-            <button type="submit" className="mt-1 h-14 rounded-lg bg-[#124EA6] px-9 text-[15px] font-semibold text-white transition-colors hover:bg-[#0A1E3F] md:mt-0">Rechercher</button>
+            <button type="submit" className="mt-1 h-14 rounded-lg bg-[#124EA6] px-9 text-[15px] uppercase text-white transition-colors hover:bg-[#0A1E3F] md:mt-0">Rechercher</button>
         </form>
     )
 }

@@ -73,8 +73,8 @@ export default async function Home({ searchParams }: { searchParams: Promise<Rec
                 <div className="mb-7 flex flex-wrap items-center justify-between gap-4">
                     <div>
                         <h2 className="text-[30px] font-bold leading-[1.1] text-[#0A1E3F]">Dernières offres</h2>
-                        <p role="status" className="mt-1.5 text-lg leading-[1.43] text-slate-600">
-                            {vide ? 'Aucun poste ouvert aujourd’hui. Voici des exemples d’annonces.' : `${trouvees.length} ${trouvees.length > 1 ? 'postes trouvés' : 'poste trouvé'}${ville ? ` à ${ville}` : ''}`}
+                        <p role="status" className="mt-1.5 text-lg italic leading-[1.43] text-slate-600">
+                            {vide ? <>Aucun poste ouvert aujourd’hui. <strong className="font-bold">Voici des exemples d’annonces.</strong></> : `${trouvees.length} ${trouvees.length > 1 ? 'postes trouvés' : 'poste trouvé'}${ville ? ` à ${ville}` : ''}`}
                         </p>
                     </div>
                     <Tri />
@@ -89,7 +89,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<Rec
                             <div className="rounded-2xl bg-white p-10 text-center">
                                 <h3 className="text-lg font-bold text-[#0A1E3F]">Aucun poste pour cette recherche</h3>
                                 <p className="mb-6 mt-2 text-lg text-slate-600">Essayez une autre ville ou une autre spécialité.</p>
-                                <Link href="/" className="inline-flex h-12 items-center rounded-lg bg-[#124EA6] px-7 text-[15px] font-semibold text-white hover:bg-[#0A1E3F]">Voir toutes les offres</Link>
+                                <Link href="/" className="inline-flex h-12 items-center rounded-lg bg-[#124EA6] px-7 text-[15px] uppercase text-white hover:bg-[#0A1E3F]">Voir toutes les offres</Link>
                             </div>
                         )}
                         {!vide && pages > 1 && (

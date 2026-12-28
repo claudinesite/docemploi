@@ -25,12 +25,14 @@ export default function Navbar() {
                     <span className="text-2xl font-bold">DocEmploi</span>
                 </Link>
 
-                <div className="hidden items-center gap-9 md:flex">
+                <div className="hidden items-center divide-x divide-white/60 md:flex">
                     {LIENS.map((l) => (
-                        <Link key={l.href} href={l.href} aria-current={pathname === l.href ? "page" : undefined}
-                            className="border-b-2 border-transparent py-1 text-[15px] font-medium text-white/90 transition-colors hover:text-white aria-[current=page]:border-white aria-[current=page]:text-white">
-                            {l.label}
-                        </Link>
+                        <span key={l.href} className="px-5 last:pr-0">
+                            <Link href={l.href} aria-current={pathname === l.href ? "page" : undefined}
+                                className="text-[15px] uppercase underline-offset-8 hover:underline aria-[current=page]:underline aria-[current=page]:decoration-2">
+                                {l.label}
+                            </Link>
+                        </span>
                     ))}
                 </div>
 
@@ -42,7 +44,7 @@ export default function Navbar() {
             {ouvert && (
                 <div id="menu-mobile" className="border-t border-white/20 px-5 pb-6 pt-3 md:hidden">
                     {LIENS.map((l) => (
-                        <Link key={l.href} href={l.href} onClick={() => setOuvert(false)} className="block py-3 text-lg font-medium">{l.label}</Link>
+                        <Link key={l.href} href={l.href} onClick={() => setOuvert(false)} className="block py-3 text-lg uppercase">{l.label}</Link>
                     ))}
                 </div>
             )}

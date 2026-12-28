@@ -30,7 +30,7 @@ export default function AProposPage() {
                         <p>DocEmploi rassemble ces offres dans une interface simple, rapide et accessible à tous.</p>
                         <p>Chaque offre est publiée par notre équipe. Vous y trouvez le poste, l’établissement, la ville, le contrat et le contact.</p>
                     </div>
-                    <Link href="/" className="mt-7 inline-flex h-12 items-center rounded-lg bg-[#124EA6] px-7 text-[15px] font-semibold text-white transition-colors hover:bg-[#0A1E3F]">Voir les offres</Link>
+                    <Link href="/" className="mt-7 inline-flex h-12 items-center rounded-lg bg-[#124EA6] px-7 text-[15px] uppercase text-white transition-colors hover:bg-[#0A1E3F]">Voir les offres</Link>
                 </section>
 
                 <ul className="grid gap-4 sm:grid-cols-2 lg:h-full">

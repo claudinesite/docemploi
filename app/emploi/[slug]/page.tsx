@@ -52,8 +52,8 @@ export default async function JobDetailsPage({ params }: Props) {
                     <Link href="/#offres" className="inline-flex items-center gap-2 py-2 text-[15px] text-white/90 hover:text-white"><ArrowLeft size={18} aria-hidden="true" />Toutes les offres</Link>
                     <h1 className="mt-4 max-w-[24ch] text-[34px] font-bold leading-[1.1] text-balance [overflow-wrap:anywhere] md:text-[41.4px]">{job.titre}</h1>
                     <p className="mt-4 text-lg text-white/90">{job.nom_etablissement}, {job.ville_togolaise}</p>
-                    {job.created_at && <p className="mt-1 text-lg text-white/80">Publiée le {date(job.created_at)}</p>}
-                    {job.exemple && <p className="mt-5 inline-block rounded-lg border border-white/70 px-4 py-2.5 text-[15px]">Ceci est un exemple. Ce poste n’existe pas.</p>}
+                    {job.created_at && <p className="mt-1 text-lg italic text-white/90">Publiée le {date(job.created_at)}</p>}
+                    {job.exemple && <p className="mt-5 inline-block rounded-lg border border-white/70 px-4 py-2.5 text-lg italic leading-6">Ceci est un exemple. <strong className="font-bold">Ce poste n’existe pas.</strong></p>}
                 </div>
             </section>
 

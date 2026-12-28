@@ -45,7 +45,7 @@ export default function ContactForm() {
             <div className="sm:col-span-2" aria-live="polite">
                 {etat === "ok" && <p className="mb-4 rounded-lg bg-[#E8F0FC] p-4 text-[15px] font-semibold text-[#124EA6]">Votre message est envoyé. Nous vous répondrons par email.</p>}
                 {etat === "erreur" && <p className="mb-4 rounded-lg border-2 border-[#124EA6] p-4 text-[15px] font-semibold text-[#0A1E3F]">Le message n’est pas parti. Vérifiez votre connexion et réessayez, ou écrivez à docemplois@gmail.com.</p>}
-                <button type="submit" disabled={etat === "envoi"} className="h-14 w-full rounded-lg bg-[#124EA6] px-9 text-[15px] font-semibold text-white transition-colors hover:bg-[#0A1E3F] disabled:opacity-60 sm:w-auto">{etat === "envoi" ? "Envoi en cours" : "Envoyer le message"}</button>
+                <button type="submit" disabled={etat === "envoi"} className="h-14 w-full rounded-lg bg-[#124EA6] px-9 text-[15px] uppercase text-white transition-colors hover:bg-[#0A1E3F] disabled:opacity-60 sm:w-auto">{etat === "envoi" ? "Envoi en cours" : "Envoyer le message"}</button>
             </div>
         </form>
     )
