@@ -317,7 +317,9 @@
     max-height: 345px;
     overflow-y: auto;
     overscroll-behavior: contain;
-    padding-right: 12px;
+    /* Place pour le bord et le contour des cases, sinon le cadre les coupe */
+    margin-left: -6px;
+    padding: 0 12px 0 6px;
 }
 
 .liste-defilante::-webkit-scrollbar {
