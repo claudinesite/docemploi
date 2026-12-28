@@ -1,15 +1,12 @@
 import Link from 'next/link'
 import { getCategories, getJobs } from './actions/jobs'
 import CarteOffre, { type Offre } from '@/components/CarteOffre'
-import { EXEMPLES } from '@/lib/exemples'
 import { BarreRecherche, Filtres, Tri, type Groupe } from '@/components/SearchFilters'
 
 // Mêmes listes que le formulaire de l’administrateur (app/admin/offres/nouvelle).
 const VILLES = ['Lomé', 'Kara', 'Sokodé', 'Atakpamé', 'Kpalimé', 'Dapaong']
 const CONTRATS = ['CDI', 'CDD', 'Stage', 'Garde']
 const PAR_PAGE = 12
-
-const OFFRES_EXEMPLES: Offre[] = EXEMPLES.map((e) => ({ ...e, id: e.slug, publiee: 'Date de publication', limite: null, exemple: true }))
 
 const normaliser = (t: string) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
 const texteBrut = (html: string) => html.replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim()
@@ -36,7 +33,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<Rec
     const ville = liste('ville')[0]
     const dans = (cle: string, valeur: string | null) => liste(cle).length === 0 || liste(cle).includes(valeur ?? '')
     const vide = offres.length === 0
-    const trouvees = (vide ? OFFRES_EXEMPLES : offres).filter((o) => {
+    const trouvees = offres.filter((o) => {
         const texte = normaliser(`${o.titre} ${o.etablissement} ${o.categorie} ${o.description}`)
         return mots.every((m) => texte.includes(m)) && (!ville || o.ville === ville) && dans('contrat', o.contrat) && dans('categorie', o.categorie)
     })
@@ -54,7 +51,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<Rec
     const visibles = trouvees.slice((page - 1) * PAR_PAGE, page * PAR_PAGE)
     // L’administrateur peut saisir une autre ville ou un quartier : on l’ajoute à la liste.
     const villes = [...new Set([...VILLES, ...offres.map((o) => o.ville)])]
-    const compter = (test: (o: Offre) => boolean) => (vide ? OFFRES_EXEMPLES : offres).filter(test).length
+    const compter = (test: (o: Offre) => boolean) => offres.filter(test).length
     const groupes: Groupe[] = [
         { cle: 'categorie', titre: 'Spécialité', options: categories.map((c) => ({ valeur: c.nom, nom: c.nom, nombre: compter((o) => o.categorie === c.nom) })).sort((a, b) => b.nombre - a.nombre || a.nom.localeCompare(b.nom, 'fr')) },
         { cle: 'contrat', titre: 'Type de contrat', options: CONTRATS.map((c) => ({ valeur: c, nom: c, nombre: compter((o) => o.contrat === c) })) },
@@ -74,7 +71,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<Rec
                     <div>
                         <h2 className="text-[30px] font-bold leading-[1.1] text-[#0A1E3F]">Dernières offres</h2>
                         <p role="status" className="mt-1.5 text-lg italic leading-[1.43] text-slate-600">
-                            {vide ? <>Aucun poste ouvert aujourd’hui. <strong className="font-bold">Voici des exemples d’annonces.</strong></> : `${trouvees.length} ${trouvees.length > 1 ? 'postes trouvés' : 'poste trouvé'}${ville ? ` à ${ville}` : ''}`}
+                            {vide ? '0 poste' : `${trouvees.length} ${trouvees.length > 1 ? 'postes trouvés' : 'poste trouvé'}${ville ? ` à ${ville}` : ''}`}
                         </p>
                     </div>
                     <Tri />
@@ -87,9 +84,15 @@ export default async function Home({ searchParams }: { searchParams: Promise<Rec
                             <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">{visibles.map((o) => <CarteOffre key={o.id} offre={o} />)}</div>
                         ) : (
                             <div className="rounded-2xl bg-white p-10 text-center">
-                                <h3 className="text-lg font-bold text-[#0A1E3F]">Aucun poste pour cette recherche</h3>
-                                <p className="mb-6 mt-2 text-lg text-slate-600">Essayez une autre ville ou une autre spécialité.</p>
-                                <Link href="/" className="inline-flex h-12 items-center rounded-lg bg-[#124EA6] px-7 text-[15px] uppercase text-white hover:bg-[#0A1E3F]">Voir toutes les offres</Link>
+                                <h3 className="text-lg font-bold text-[#0A1E3F]">{vide ? 'Aucune offre n’est publiée pour le moment' : 'Aucun poste pour cette recherche'}</h3>
+                                {vide ? (
+                                    <p className="mt-2 text-lg text-slate-600">Revenez voir cette page : chaque offre s’affiche dès sa publication.</p>
+                                ) : (
+                                    <>
+                                        <p className="mb-6 mt-2 text-lg text-slate-600">Essayez une autre ville ou une autre spécialité.</p>
+                                        <Link href="/" className="inline-flex h-12 items-center rounded-lg bg-[#124EA6] px-7 text-[15px] uppercase text-white hover:bg-[#0A1E3F]">Voir toutes les offres</Link>
+                                    </>
+                                )}
                             </div>
                         )}
                         {!vide && pages > 1 && (

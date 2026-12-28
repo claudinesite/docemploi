@@ -3,7 +3,7 @@ import { Building2, Clock, MapPin } from "lucide-react"
 
 export type Offre = {
     id: string; slug: string; titre: string; etablissement: string; ville: string; contrat: string
-    categorie: string | null; description: string; publiee: string; limite: string | null; exemple?: boolean
+    categorie: string | null; description: string; publiee: string; limite: string | null
 }
 
 export default function CarteOffre({ offre: o }: { offre: Offre }) {
@@ -19,7 +19,6 @@ export default function CarteOffre({ offre: o }: { offre: Offre }) {
                 </div>
             </div>
             <ul className="mt-4 flex flex-wrap gap-2 text-sm font-medium">
-                {o.exemple && <li className="rounded-lg border border-[#124EA6] px-2.5 py-1 text-[#124EA6]">Exemple</li>}
                 <li className="rounded-lg bg-[#124EA6] px-2.5 py-1 text-white">{o.contrat}</li>
                 {o.categorie && <li className="rounded-lg bg-[#E8F0FC] px-2.5 py-1 text-[#124EA6]">{o.categorie}</li>}
             </ul>
